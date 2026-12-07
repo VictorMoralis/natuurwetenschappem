@@ -213,4 +213,163 @@ const exercisesData = [
         questions: [
             { id: "10a", type: "select", options: ["hormonaal", "niet-hormonaal"], text: "a) de pil", answer: "hormonaal" },
             { id: "10b", type: "select", options: ["hormonaal", "niet-hormonaal"], text: "b) het condoom", answer: "niet-hormonaal" },
-            { id: "10c", type: "select
+            { id: "10c", type: "select", options: ["hormonaal", "niet-hormonaal"], text: "c) de prikpil", answer: "hormonaal" },
+            { id: "10d", type: "select", options: ["hormonaal", "niet-hormonaal"], text: "d) het koperspiraaltje", answer: "niet-hormonaal" },
+            { id: "10e", type: "select", options: ["hormonaal", "niet-hormonaal"], text: "e) het hormoonstaafje", answer: "hormonaal" },
+            { id: "10f", type: "select", options: ["hormonaal", "niet-hormonaal"], text: "f) sterilisatie", answer: "niet-hormonaal" },
+            { id: "10g", type: "open", text: "g) Welk middel beschermt ook tegen soa's?", modelAnswer: "Het condoom." },
+            { id: "10h", type: "open", text: "h) Waarom is coïtus interruptus een onveilige methode?", modelAnswer: "Er kunnen al zaadcellen vrijkomen vóór de zaadlozing, en de man trekt zich soms niet op tijd terug." }
+        ]
+    },
+    {
+        id: "oef11",
+        section: "deel4",
+        sectionLabel: "Deel 4: Anticonceptie en hulp bij zwanger worden",
+        title: "Oefening 11 - Hulp bij zwanger worden",
+        type: "open",
+        questions: [
+            {
+                id: "11a",
+                text: "a) Wat is het verschil tussen IVF en KI?",
+                modelAnswer: "Bij IVF worden eicellen uit het lichaam gehaald en buiten het lichaam bevrucht; het embryo wordt terug in de baarmoeder geplaatst. Bij KI worden zaadcellen rechtstreeks in de baarmoeder gebracht; de bevruchting gebeurt in het lichaam."
+            },
+            {
+                id: "11b",
+                text: "b) Noem de drie soorten donatie.",
+                modelAnswer: "Spermadonatie, eiceldonatie en embryodonatie."
+            }
+        ]
+    },
+    {
+        id: "oef12",
+        section: "thema2",
+        sectionLabel: "Thema 2: Voedingsstoffen",
+        title: "Oefening 12 - Bouwstoffen, brandstoffen of beschermende stoffen?",
+        type: "mixed",
+        questions: [
+            { id: "12a", type: "select", options: ["bouwstoffen", "brandstoffen", "beschermende stoffen"], text: "a) eiwitten", answer: "bouwstoffen" },
+            { id: "12b", type: "select", options: ["bouwstoffen", "brandstoffen", "beschermende stoffen"], text: "b) vetten", answer: "brandstoffen" },
+            { id: "12c", type: "select", options: ["bouwstoffen", "brandstoffen", "beschermende stoffen"], text: "c) vitaminen", answer: "beschermende stoffen" },
+            { id: "12d", type: "select", options: ["bouwstoffen", "brandstoffen", "beschermende stoffen"], text: "d) koolhydraten (suikers)", answer: "brandstoffen" },
+            { id: "12e", type: "open", text: "e) Waarom is het belangrijk om gevarieerd te eten?", modelAnswer: "Geen enkel voedingsmiddel bevat alle voedingsstoffen. Door gevarieerd te eten krijg je ze allemaal binnen." },
+            { id: "12f", type: "open", text: "f) Wat is het verschil tussen hypovitaminose en hypervitaminose?", modelAnswer: "Hypovitaminose = een tekort aan een vitamine (vb. scheurbuik). Hypervitaminose = te veel van een vitamine (vergiftiging)." }
+        ]
+    },
+    {
+        id: "oef13",
+        section: "thema2",
+        sectionLabel: "Thema 2: Voedingsstoffen",
+        title: "Oefening 13 - Het etiket",
+        type: "open",
+        questions: [
+            {
+                id: "13a",
+                text: "a) Noem vijf zaken die verplicht op een voedingsetiket staan.",
+                modelAnswer: "Vijf van: naam, ingrediëntenlijst, allergenen, voedingswaarde, nettohoeveelheid, houdbaarheidsdatum, bewaarvoorschriften, gebruiksaanwijzing, naam/adres fabrikant, land van oorsprong."
+            },
+            {
+                id: "13b",
+                text: "b) Wat is het verschil tussen de Nutri-Score en de Eco-Score?",
+                modelAnswer: "De Nutri-Score zegt hoe gezond een product is binnen zijn productgroep. De Eco-Score zegt hoe milieuvriendelijk het is."
+            },
+            {
+                id: "13c",
+                text: "c) Een reep chocolade levert 540 kcal per 100 g. Een portie is 20 g. Hoeveel kcal eet je per portie? Toon je berekening.",
+                modelAnswer: "540 x 20 / 100 = 108 kcal."
+            },
+            { id: "13d", text: "d) Van welke factoren hangt je dagelijkse energiebehoefte af? Noem er drie.", modelAnswer: "Leeftijd, geslacht, lichaamslengte, hoeveel je beweegt (drie ervan)." }
+        ]
+    },
+    {
+        id: "oef14",
+        section: "thema2",
+        sectionLabel: "Thema 2: Voedingsstoffen",
+        title: "Oefening 14 - E-nummers",
+        type: "mixed",
+        questions: [
+            { id: "14a", type: "select", options: ["kleurstof", "bewaarmiddel", "antioxidant", "emulgator/verdikkingsmiddel"], text: "a) E102", answer: "kleurstof" },
+            { id: "14b", type: "select", options: ["kleurstof", "bewaarmiddel", "antioxidant", "emulgator/verdikkingsmiddel"], text: "b) E211", answer: "bewaarmiddel" },
+            { id: "14c", type: "select", options: ["kleurstof", "bewaarmiddel", "antioxidant", "emulgator/verdikkingsmiddel"], text: "c) E300", answer: "antioxidant" },
+            { id: "14d", type: "select", options: ["kleurstof", "bewaarmiddel", "antioxidant", "emulgator/verdikkingsmiddel"], text: "d) E471", answer: "emulgator/verdikkingsmiddel" },
+            { id: "14e", type: "open", text: 'e) Juist of fout? "Van voedingsadditieven word je ziek." Verklaar.', modelAnswer: "Fout. Alleen stoffen op de positieve lijst van de FOD Volksgezondheid zijn toegelaten; ze worden streng gecontroleerd." }
+        ]
+    },
+    {
+        id: "oef15",
+        section: "thema2",
+        sectionLabel: "Thema 2: Voedingsstoffen",
+        title: "Oefening 15 - Gevarensymbolen",
+        type: "select",
+        options: ["bijtend", "giftig", "schadelijk voor de gezondheid", "schadelijk voor het milieu"],
+        questions: [
+            { id: "15a", text: "a) GHS05", answer: "bijtend" },
+            { id: "15b", text: "b) GHS06", answer: "giftig" },
+            { id: "15c", text: "c) GHS08", answer: "schadelijk voor de gezondheid" },
+            { id: "15d", text: "d) GHS09", answer: "schadelijk voor het milieu" }
+        ]
+    }
+];
+
+// Vraag-ID's die willekeurig moeten worden geschud (vraagvolgorde én dropdown-/meerkeuze-opties):
+// Oef 1 behalve e (1a-1d), 8 (8a-8f), 10 (10a-10h), 12 behalve d (12a-12c, 12e-12f), 14 (14a-14e), 15 (15a-15d)
+const randomizedQuestionIds = new Set([
+    "1a", "1b", "1c", "1d",
+    "8a", "8b", "8c", "8d", "8e", "8f",
+    "10a", "10b", "10c", "10d", "10e", "10f", "10g", "10h",
+    "12a", "12b", "12c", "12e", "12f",
+    "14a", "14b", "14c", "14d", "14e",
+    "15a", "15b", "15c", "15d"
+]);
+
+function shuffleArray(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getQuestionsWithRandomizer(questions) {
+    const randomIndices = [];
+    const randomItems = [];
+
+    questions.forEach((q, index) => {
+        if (randomizedQuestionIds.has(q.id)) {
+            randomIndices.push(index);
+            randomItems.push(q);
+        }
+    });
+
+    const shuffledItems = shuffleArray(randomItems);
+    const result = [...questions];
+
+    randomIndices.forEach((targetIndex, i) => {
+        result[targetIndex] = shuffledItems[i];
+    });
+
+    return result;
+}
+
+// --- Kleine lokale nabijheids-"AI" voor uitgeschreven antwoorden ---
+const dutchStopwords = new Set([
+    "de", "het", "een", "en", "van", "in", "op", "aan", "met", "voor", "door",
+    "uit", "bij", "naar", "om", "als", "dan", "dat", "die", "dit", "deze",
+    "is", "zijn", "was", "waren", "wordt", "worden", "heeft", "hebben", "had",
+    "hadden", "kan", "kunnen", "zal", "zullen", "omdat", "want", "zodat",
+    "ook", "meer", "minder", "zoals", "bijvoorbeeld", "vb", "of", "niet",
+    "geen", "wel", "er", "je", "jouw", "hun", "zij", "ze", "hij", "het", "een"
+]);
+
+function normalizeText(str) {
+    return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function tokenizeKeywords(str) {
+    return
