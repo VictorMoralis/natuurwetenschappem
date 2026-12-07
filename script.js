@@ -397,4 +397,331 @@ function levenshteinSimilarity(a, b) {
     if (!s1.length && !s2.length) return 1;
     if (!s1.length || !s2.length) return 0;
 
-    const dp = Array.from({ length: s1.length +
+    const dp = Array.from({ length: s1.length + 1 }, () => new Array(s2.length + 1).fill(0));
+    for (let i = 0; i <= s1.length; i++) dp[i][0] = i;
+    for (let j = 0; j <= s2.length; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= s1.length; i++) {
+        for (let j = 1; j <= s2.length; j++) {
+            const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(
+                dp[i - 1][j] + 1,
+                dp[i][j - 1] + 1,
+                dp[i - 1][j - 1] + cost
+            );
+        }
+    }
+    const maxLen = Math.max(s1.length, s2.length);
+    return 1 - dp[s1.length][s2.length] / maxLen;
+}
+
+function evaluateProximityAI(userAnswer, modelAnswer) {
+    const userKeywords = new Set(tokenizeKeywords(userAnswer));
+    const modelKeywords = [...new Set(tokenizeKeywords(modelAnswer))];
+
+    const matchedKeywords = [];
+    const missingKeywords = [];
+
+    modelKeywords.forEach(kw => {
+        if (userKeywords.has(kw)) {
+            matchedKeywords.push(kw);
+        } else {
+            const stemMatch = [...userKeywords].some(uk => {
+                const minLen = Math.min(uk.length, kw.length);
+                return minLen >= 4 && uk.slice(0, minLen) === kw.slice(0, minLen);
+            });
+            if (stemMatch) {
+                matchedKeywords.push(kw);
+            } else {
+                missingKeywords.push(kw);
+            }
+        }
+    });
+
+    const keywordCoverage = modelKeywords.length > 0
+        ? matchedKeywords.length / modelKeywords.length
+        : 0;
+
+    const g1 = charBigrams(userAnswer);
+    const g2 = charBigrams(modelAnswer);
+    let overlapCount = 0;
+    g1.forEach(gram => {
+        if (g2.has(gram)) overlapCount++;
+    });
+    const unionCount = new Set([...g1, ...g2]).size || 1;
+    const bigramScore = overlapCount / unionCount;
+
+    const levScore = levenshteinSimilarity(userAnswer, modelAnswer);
+
+    const rawScore = (keywordCoverage * 0.6) + (bigramScore * 0.25) + (levScore * 0.15);
+    const scorePct = Math.min(100, Math.max(0, Math.round(rawScore * 100)));
+
+    let verdict = "Nog aanvullen / herbekijken";
+    let cssClass = "incorrect";
+    if (scorePct >= 65) {
+        verdict = "Sterke nabijheid bij het modelantwoord";
+        cssClass = "correct";
+    } else if (scorePct >= 35) {
+        verdict = "Gedeeltelijke nabijheid — je zit op de goede weg";
+        cssClass = "model";
+    }
+
+    return {
+        scorePct,
+        verdict,
+        cssClass,
+        matchedKeywords,
+        missingKeywords: missingKeywords.slice(0, 6)
+    };
+}
+
+const completedQuestions = new Set();
+let totalQuestions = 0;
+
+function initApp() {
+    const container = document.getElementById("quiz-container");
+    if (!container) return;
+    container.innerHTML = "";
+    totalQuestions = 0;
+
+    exercisesData.forEach(exercise => {
+        const card = document.createElement("section");
+        card.className = "exercise-card";
+        card.dataset.section = exercise.section;
+
+        let headerHTML = `
+            <div class="exercise-header">
+                <h2>${exercise.title}</h2>
+                <span class="badge">${exercise.sectionLabel}</span>
+            </div>
+        `;
+
+        if (exercise.legend) {
+            headerHTML += `<div class="legend-box">${exercise.legend}</div>`;
+        }
+
+        card.innerHTML = headerHTML;
+
+        const orderedQuestions = getQuestionsWithRandomizer(exercise.questions);
+
+        orderedQuestions.forEach(q => {
+            totalQuestions++;
+            const qType = q.type || exercise.type;
+            const rawOptions = q.options || exercise.options || [];
+            const qOptions = randomizedQuestionIds.has(q.id)
+                ? shuffleArray(rawOptions)
+                : [...rawOptions];
+
+            const qBlock = document.createElement("div");
+            qBlock.className = "question-block";
+
+            const label = document.createElement("label");
+            label.className = "question-label";
+            label.htmlFor = `input-${q.id}`;
+            label.textContent = q.text;
+            qBlock.appendChild(label);
+
+            const inputRow = document.createElement("div");
+            inputRow.className = "input-row";
+
+            const feedback = document.createElement("div");
+            feedback.className = "feedback";
+            feedback.id = `feedback-${q.id}`;
+
+            if (qType === "select") {
+                const select = document.createElement("select");
+                select.id = `input-${q.id}`;
+
+                const defaultOpt = document.createElement("option");
+                defaultOpt.value = "";
+                defaultOpt.textContent = "-- Kies een antwoord --";
+                select.appendChild(defaultOpt);
+
+                qOptions.forEach(opt => {
+                    const optionEl = document.createElement("option");
+                    optionEl.value = opt;
+                    optionEl.textContent = opt;
+                    select.appendChild(optionEl);
+                });
+
+                const checkBtn = document.createElement("button");
+                checkBtn.type = "button";
+                checkBtn.className = "btn-primary";
+                checkBtn.textContent = "Controleer";
+                checkBtn.addEventListener("click", () => {
+                    if (!select.value) {
+                        feedback.className = "feedback show incorrect";
+                        feedback.textContent = "Selecteer eerst een antwoord uit de lijst.";
+                        return;
+                    }
+                    if (select.value === q.answer) {
+                        feedback.className = "feedback show correct";
+                        feedback.innerHTML = `<strong>Juist!</strong> Het correcte antwoord is inderdaad <em>${q.answer}</em>.`;
+                        markCompleted(q.id);
+                    } else {
+                        feedback.className = "feedback show incorrect";
+                        feedback.innerHTML = `<strong>Niet helemaal juist.</strong> Jouw keuze: <em>${select.value}</em>. Probeer opnieuw!`;
+                    }
+                });
+
+                inputRow.appendChild(select);
+                inputRow.appendChild(checkBtn);
+            } else if (qType === "mcq") {
+                const mcqGroup = document.createElement("div");
+                mcqGroup.className = "mcq-options";
+                mcqGroup.style.display = "flex";
+                mcqGroup.style.flexWrap = "wrap";
+                mcqGroup.style.gap = "0.5rem";
+
+                let selectedMcqValue = "";
+
+                qOptions.forEach(opt => {
+                    const optBtn = document.createElement("button");
+                    optBtn.type = "button";
+                    optBtn.className = "btn-secondary";
+                    optBtn.style.color = "var(--text)";
+                    optBtn.style.background = "var(--info-bg)";
+                    optBtn.style.borderColor = "#cbd5e1";
+                    optBtn.textContent = opt;
+
+                    optBtn.addEventListener("click", () => {
+                        selectedMcqValue = opt;
+                        mcqGroup.querySelectorAll("button").forEach(b => {
+                            b.style.background = "var(--info-bg)";
+                            b.style.color = "var(--text)";
+                            b.style.borderColor = "#cbd5e1";
+                        });
+                        optBtn.style.background = "var(--primary)";
+                        optBtn.style.color = "#ffffff";
+                        optBtn.style.borderColor = "var(--primary)";
+                    });
+
+                    mcqGroup.appendChild(optBtn);
+                });
+
+                const checkBtn = document.createElement("button");
+                checkBtn.type = "button";
+                checkBtn.className = "btn-primary";
+                checkBtn.textContent = "Controleer";
+                checkBtn.addEventListener("click", () => {
+                    if (!selectedMcqValue) {
+                        feedback.className = "feedback show incorrect";
+                        feedback.textContent = "Kies eerst een meerkeuze-optie.";
+                        return;
+                    }
+                    if (selectedMcqValue === q.answer) {
+                        feedback.className = "feedback show correct";
+                        feedback.innerHTML = `<strong>Juist!</strong> Het correcte antwoord is <em>${q.answer}</em>.`;
+                        markCompleted(q.id);
+                    } else {
+                        feedback.className = "feedback show incorrect";
+                        feedback.innerHTML = `<strong>Niet helemaal juist.</strong> Jouw keuze: <em>${selectedMcqValue}</em>. Probeer opnieuw!`;
+                    }
+                });
+
+                inputRow.appendChild(mcqGroup);
+                inputRow.appendChild(checkBtn);
+            } else {
+                const textarea = document.createElement("textarea");
+                textarea.id = `input-${q.id}`;
+                textarea.placeholder = "Typ hier jouw antwoord en klik op 'AI nabijheidscheck' of 'Toon modelantwoord'...";
+
+                const aiBtn = document.createElement("button");
+                aiBtn.type = "button";
+                aiBtn.className = "btn-primary";
+                aiBtn.textContent = "AI nabijheidscheck";
+                aiBtn.addEventListener("click", () => {
+                    const userVal = textarea.value.trim();
+                    if (!userVal) {
+                        feedback.className = "feedback show incorrect";
+                        feedback.textContent = "Schrijf eerst een antwoord voordat de AI de nabijheid bekijkt.";
+                        return;
+                    }
+
+                    const analysis = evaluateProximityAI(userVal, q.modelAnswer);
+                    const matchedText = analysis.matchedKeywords.length
+                        ? analysis.matchedKeywords.join(", ")
+                        : "geen directe kernwoorden";
+                    const missingText = analysis.missingKeywords.length
+                        ? analysis.missingKeywords.join(", ")
+                        : "geen grote kernwoorden gemist";
+
+                    feedback.className = `feedback show ${analysis.cssClass}`;
+                    feedback.innerHTML = `
+                        <strong>AI-nabijheid: ${analysis.scorePct}%</strong> &mdash; <em>${analysis.verdict}</em><br>
+                        <small>Geraakte kernwoorden: ${matchedText} &bull; Mogelijk nog belangrijk: ${missingText}</small>
+                    `;
+
+                    if (analysis.scorePct >= 35) {
+                        markCompleted(q.id);
+                    }
+                });
+
+                const showBtn = document.createElement("button");
+                showBtn.type = "button";
+                showBtn.className = "btn-primary";
+                showBtn.textContent = "Toon modelantwoord";
+                showBtn.addEventListener("click", () => {
+                    feedback.className = "feedback show model";
+                    feedback.innerHTML = `<strong>Modelantwoord:</strong> ${q.modelAnswer}`;
+                    markCompleted(q.id);
+                });
+
+                inputRow.appendChild(textarea);
+                inputRow.appendChild(aiBtn);
+                inputRow.appendChild(showBtn);
+            }
+
+            qBlock.appendChild(inputRow);
+            qBlock.appendChild(feedback);
+            card.appendChild(qBlock);
+        });
+
+        container.appendChild(card);
+    });
+
+    updateProgress();
+}
+
+function markCompleted(questionId) {
+    completedQuestions.add(questionId);
+    updateProgress();
+}
+
+function updateProgress() {
+    const scoreEl = document.getElementById("score-display");
+    const totalEl = document.getElementById("total-display");
+    const barEl = document.getElementById("progress-bar");
+    if (scoreEl) scoreEl.textContent = completedQuestions.size;
+    if (totalEl) totalEl.textContent = totalQuestions;
+    if (barEl) {
+        const pct = totalQuestions > 0 ? Math.round((completedQuestions.size / totalQuestions) * 100) : 0;
+        barEl.style.width = `${pct}%`;
+    }
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const target = btn.dataset.target;
+        document.querySelectorAll(".exercise-card").forEach(card => {
+            if (target === "all" || card.dataset.section === target) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+        });
+    });
+});
+
+const resetBtn = document.getElementById("reset-btn");
+if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+        completedQuestions.clear();
+        initApp();
+    });
+}
+
+document.addEventListener("DOMContentLoaded", initApp);
