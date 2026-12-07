@@ -6,37 +6,37 @@
     <title>Oefenplatform: Voortplanting & Voedingsstoffen</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .study-list {
+        .hormone-list {
             padding-left: 1.25rem;
             margin: 0.5rem 0 0.75rem;
         }
-        .study-list li {
-            margin-bottom: 0.35rem;
+        .hormone-list li {
+            margin-bottom: 0.45rem;
         }
-        .study-table {
+        .hormone-table {
             width: 100%;
             border-collapse: collapse;
             margin: 0.6rem 0 0.75rem;
             font-size: 0.92rem;
         }
-        .study-table th,
-        .study-table td {
+        .hormone-table th,
+        .hormone-table td {
             border: 1px solid var(--border);
             padding: 0.55rem 0.75rem;
             text-align: left;
             vertical-align: top;
         }
-        .study-table th {
+        .hormone-table th {
             background: var(--info-bg);
             font-weight: 600;
         }
-        .formula-box {
+        .note-box {
             background: #eff6ff;
             border-left: 4px solid #2563eb;
             color: #1e3a8a;
-            padding: 0.7rem 1rem;
+            padding: 0.75rem 1rem;
             border-radius: 8px;
-            margin-top: 0.6rem;
+            margin-top: 0.75rem;
             font-size: 0.92rem;
         }
     </style>
@@ -66,7 +66,7 @@
             <button class="tab-btn" data-target="deel3">Deel 3: Van cel tot baby</button>
             <button class="tab-btn" data-target="deel4">Deel 4: Anticonceptie</button>
             <button class="tab-btn" data-target="thema2">Thema 2: Voedingsstoffen</button>
-            <button class="tab-btn" id="leerstof-tab-btn" data-target="leerstof">Leerstof</button>
+            <button class="tab-btn" data-target="hormonen-uitleg">Hormonen (uitleg)</button>
         </div>
     </nav>
 
@@ -74,176 +74,69 @@
         <!-- Oefeningen worden dynamisch ingeladen vanuit script.js -->
     </main>
 
-    <section class="container" id="leerstof-container" style="display: none; padding-top: 2rem;">
-        <!-- DEEL 1 -->
+    <section class="container" id="hormonen-page" style="display: none; padding-top: 2rem;">
         <section class="exercise-card">
             <div class="exercise-header">
-                <h2>Deel 1 - Jongen of meisje?</h2>
-                <span class="badge">Thema 1: Voortplanting</span>
+                <h2>Uitleg: Hormonen</h2>
+                <span class="badge">Deel 2: Hormonen</span>
             </div>
 
             <div class="question-block">
-                <span class="question-label">Primaire en secundaire geslachtskenmerken</span>
-                <ul class="study-list">
-                    <li><strong>Primair:</strong> bij de geboorte aanwezig en direct betrokken bij de voortplanting (bijv. <em>teelballen</em>, <em>baarmoeder</em>).</li>
-                    <li><strong>Secundair:</strong> ontstaan in de puberteit onder invloed van geslachtshormonen (bijv. <em>baardgroei</em>, <em>borsten</em>, <em>zware stem</em>).</li>
-                </ul>
+                <span class="question-label">Wat is een hormoon en waar zit de aansturing?</span>
+                <p>Hormonen zijn chemische boodschappers die via het bloed naar doelorganen worden vervoerd en daar bepaalde processen regelen (zoals groei, rijping van eicellen, de eisprong en de opbouw of afbraak van het baarmoederslijmvlies). De <strong>hypofyse</strong> ligt <strong>onderaan de hersenen</strong> en geeft belangrijke stuurhormonen af.</p>
             </div>
 
             <div class="question-block">
-                <span class="question-label">Eicel en zaadcel</span>
-                <ul class="study-list">
-                    <li><strong>Eicel:</strong> grootste cel van het menselijk lichaam; veel <strong>cytoplasma</strong> met reservevoedsel voor energie van bevruchte eicel en embryo.</li>
-                    <li><strong>Zaadcel:</strong> kop met <strong>DNA</strong> en een <strong>enzym</strong> om de eiwitlaag van de eicel af te breken; hals met <strong>mitochondriën</strong> voor energie om de staart te bewegen.</li>
-                </ul>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Belangrijke begrippen</span>
-                <table class="study-table">
+                <span class="question-label">Overzicht van de hormonen</span>
+                <table class="hormone-table">
                     <thead>
                         <tr>
-                            <th>Begrip</th>
-                            <th>Omschrijving</th>
+                            <th>Hormoon</th>
+                            <th>Waar aangemaakt?</th>
+                            <th>Functie / werking</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Genderidentiteit</strong></td>
-                            <td>Wie je je voelt.</td>
+                            <td><strong>FSH</strong><br><small>(follikelstimulerend hormoon)</small></td>
+                            <td>Hypofyse (onderaan de hersenen)</td>
+                            <td>Laat bij de vrouw de eicellen in de eierstokken groeien en rijpen.</td>
                         </tr>
                         <tr>
-                            <td><strong>Genderexpressie</strong></td>
-                            <td>Hoe je je gender laat zien aan anderen.</td>
+                            <td><strong>LH</strong><br><small>(luteïniserend hormoon)</small></td>
+                            <td>Hypofyse (onderaan de hersenen)</td>
+                            <td>Zorgt bij de vrouw voor de <strong>eisprong</strong> (ovulatie) en beïnvloedt de aanmaak van geslachtshormonen.</td>
                         </tr>
                         <tr>
-                            <td><strong>Seksuele oriëntatie</strong></td>
-                            <td>Op wie je verliefd wordt.</td>
+                            <td><strong>Oestrogeen</strong></td>
+                            <td>Eierstokken (en tijdens zwangerschap ook placenta)</td>
+                            <td>Vrouwelijk geslachtshormoon; ondersteunt o.a. de ontwikkeling van vrouwelijke kenmerken en helpt bij de opbouw van het baarmoederslijmvlies.</td>
                         </tr>
                         <tr>
-                            <td><strong>Interseks</strong></td>
-                            <td>Lichamelijke kenmerken van zowel jongen als meisje.</td>
+                            <td><strong>Progesteron</strong></td>
+                            <td>Eierstokken / geel lichaam (na de eisprong)</td>
+                            <td>Houdt het baarmoederslijmvlies in stand zodat een bevruchte eicel zich kan innestelen. Als de eicel niet bevrucht wordt, verdwijnt het geel lichaam, daalt progesteron en wordt het slijmvlies afgestoten (menstruatie).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Testosteron</strong></td>
+                            <td>Vooral in de teelballen (bij de man)</td>
+                            <td>Belangrijkste mannelijke geslachtshormoon; zorgt o.a. voor de vorming van zaadcellen en voor secundaire geslachtskenmerken (zoals baardgroei en een zware stem).</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-        </section>
-
-        <!-- DEEL 2 -->
-        <section class="exercise-card">
-            <div class="exercise-header">
-                <h2>Deel 2 - Hormonen</h2>
-                <span class="badge">Thema 1: Voortplanting</span>
-            </div>
 
             <div class="question-block">
-                <span class="question-label">Hypofyse en geslachtshormonen</span>
-                <ul class="study-list">
-                    <li><strong>Hypofyse:</strong> ligt onderaan de hersenen.</li>
-                    <li><strong>FSH &amp; LH (vrouw):</strong> FSH laat eicellen in de eierstok groeien en rijpen; LH zorgt voor de eisprong en beïnvloedt de aanmaak van geslachtshormonen.</li>
-                    <li><strong>Testosteron (man):</strong> vooral aangemaakt in de teelballen; zorgt o.a. voor zaadcelvorming en secundaire geslachtskenmerken (baard, zware stem).</li>
+                <span class="question-label">Hoe hormonen samenwerken in de cyclus en menopauze</span>
+                <ul class="hormone-list">
+                    <li><strong>Eisprong (ovulatie):</strong> bij een regelmatige cyclus van 28 dagen vindt de eisprong plaats rond <strong>dag 14</strong>. Na de eisprong leeft de eicel ongeveer <strong>24 uur</strong>.</li>
+                    <li><strong>Geen bevruchting:</strong> het geel lichaam verdwijnt, het gehalte aan <strong>progesteron</strong> (en oestrogeen) daalt en het baarmoederslijmvlies wordt afgestoten tijdens de menstruatie.</li>
+                    <li><strong>Onregelmatige cyclus:</strong> tel ongeveer <strong>14 dagen terug</strong> vanaf de (verwachte) volgende menstruatie om de eisprong in te schatten.</li>
+                    <li><strong>Menopauze:</strong> begint meestal rond <strong>45 – 55 jaar</strong>. De hormoonproductie verandert waardoor de vrouw niet meer vruchtbaar is (geen eisprong en menstruatie meer) en ongemakken zoals opvliegers, slecht slapen, stemmingswisselingen en botontkalking kunnen optreden.</li>
                 </ul>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Menstruatiecyclus en menopauze</span>
-                <ul class="study-list">
-                    <li><strong>Regelmatige cyclus (28 dagen):</strong> eisprong rond <strong>dag 14</strong> (bij 1 maart als dag 1 is dat 14 maart; bij 3 maart als dag 1 is dat 16 maart).</li>
-                    <li><strong>Levensduur eicel na eisprong:</strong> <strong>24 uur</strong>.</li>
-                    <li><strong>Geen bevruchting:</strong> het geel lichaam verdwijnt, progesteron (en oestrogeen) daalt en het baarmoederslijmvlies wordt afgestoten (menstruatie).</li>
-                    <li><strong>Onregelmatige cyclus:</strong> tel <strong>14 dagen terug</strong> vanaf de (verwachte) volgende menstruatie.</li>
-                    <li><strong>Menopauze:</strong> rond <strong>45 - 55 jaar</strong>; niet meer vruchtbaar (geen eisprong/menstruatie), met mogelijke ongemakken zoals opvliegers, slecht slapen, stemmingswisselingen en botontkalking.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- DEEL 3 -->
-        <section class="exercise-card">
-            <div class="exercise-header">
-                <h2>Deel 3 - Van cel tot baby</h2>
-                <span class="badge">Thema 1: Voortplanting</span>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Bevruchting, innesteling en ontwikkeling</span>
-                <ul class="study-list">
-                    <li><strong>Bevruchting:</strong> in het begin van de eileider.</li>
-                    <li><strong>Bevruchtingsmembraan:</strong> voorkomt dat andere zaadcellen de eicel binnendringen.</li>
-                    <li><strong>Chromosomen:</strong> zaadcel = <strong>23</strong>, eicel = <strong>23</strong>, bevruchte eicel = <strong>46</strong>.</li>
-                    <li><strong>Innesteling:</strong> tussen <strong>dag 5 en 12</strong> na de bevruchting (duurt ± 1 week).</li>
-                    <li><strong>Trophoblast &amp; embryoblast:</strong> trophoblast &rarr; <strong>placenta</strong>; embryoblast (kiemschijf) &rarr; <strong>embryo</strong>.</li>
-                </ul>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Embryo vs. foetus</span>
-                <ul class="study-list">
-                    <li><strong>Embryo:</strong> eerste 8 weken; alle organen worden aangelegd; meest kwetsbare periode.</li>
-                    <li><strong>Foetus:</strong> vanaf week 9; geslacht zichtbaar op echo, baby schoppen voelbaar; levensvatbaar vanaf <strong>24 weken</strong>.</li>
-                </ul>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Placenta en geboorte</span>
-                <ul class="study-list">
-                    <li><strong>Placenta:</strong> doorgeefluik (voedingsstoffen, zuurstofgas, afweerstoffen naar baby; CO<sub>2</sub> en afvalstoffen naar moeder) en barrière (bloed mengt niet, sommige stoffen/ziektekiemen tegengehouden). Geen <strong>alcohol</strong> drinken tijdens zwangerschap (schade / foetaal alcoholsyndroom).</li>
-                    <li><strong>Fasen van de geboorte:</strong> 1. <strong>Ontsluiting</strong> (weeën, baarmoederhals open, vruchtvliezen breken) &rarr; 2. <strong>Uitdrijving</strong> (persweeën, baby geboren, navelstreng doorgeknipt) &rarr; 3. <strong>Nageboorte</strong> (naweeën, placenta en vruchtvliezen naar buiten).</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- DEEL 4 -->
-        <section class="exercise-card">
-            <div class="exercise-header">
-                <h2>Deel 4 - Anticonceptie &amp; hulp bij zwanger worden</h2>
-                <span class="badge">Thema 1: Voortplanting</span>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Anticonceptie</span>
-                <ul class="study-list">
-                    <li><strong>Hormonaal:</strong> de pil, de prikpil, het hormoonstaafje.</li>
-                    <li><strong>Niet-hormonaal:</strong> het condoom, het koperspiraaltje, sterilisatie.</li>
-                    <li><strong>Soa's:</strong> alleen het <strong>condoom</strong> beschermt ook tegen soa's. <strong>Coïtus interruptus</strong> is onveilig door voorvocht met zaadcellen en kans op te laat terugtrekken.</li>
-                </ul>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Hulp bij zwanger worden</span>
-                <ul class="study-list">
-                    <li><strong>IVF vs. KI:</strong> bij IVF bevruchting <em>buiten</em> het lichaam en embryo terug in de baarmoeder; bij KI zaadcellen in de baarmoeder en bevruchting <em>in</em> het lichaam.</li>
-                    <li><strong>Drie soorten donatie:</strong> spermadonatie, eiceldonatie en embryodonatie.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- THEMA 2 -->
-        <section class="exercise-card">
-            <div class="exercise-header">
-                <h2>Thema 2 - Voedingsstoffen</h2>
-                <span class="badge">Thema 2: Voedingsstoffen</span>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">Functies, etiket en energie</span>
-                <ul class="study-list">
-                    <li><strong>Bouwstoffen:</strong> eiwitten &bull; <strong>Brandstoffen:</strong> vetten, koolhydraten (suikers) &bull; <strong>Beschermende stoffen:</strong> vitaminen.</li>
-                    <li><strong>Gevarieerd eten:</strong> geen enkel product bevat alle voedingsstoffen.</li>
-                    <li><strong>Hypovitaminose vs. hypervitaminose:</strong> tekort aan een vitamine (bijv. scheurbuik) vs. te veel van een vitamine (vergiftiging).</li>
-                    <li><strong>Etiket &amp; scores:</strong> o.a. naam, ingrediëntenlijst, allergenen, voedingswaarde, nettohoeveelheid, houdbaarheidsdatum. <strong>Nutri-Score</strong> = gezondheid binnen productgroep; <strong>Eco-Score</strong> = milieuvriendelijkheid.</li>
-                    <li><strong>Energiebehoefte:</strong> hangt o.a. af van leeftijd, geslacht, lichaamslengte en beweging.</li>
-                </ul>
-                <div class="formula-box">
-                    <strong>Berekening kcal per portie:</strong> (kcal per 100 g &times; portie in g) / 100 &mdash; bijv. 540 &times; 20 / 100 = <strong>108 kcal</strong>.
+                <div class="note-box">
+                    <strong>Tip bij oefening 4, 5 en 6:</strong> koppel <em>FSH</em> aan groei/rijping van eicellen, <em>LH</em> aan de eisprong, <em>testosteron</em> aan de teelballen, en <em>progesteron</em> aan het behoud/afstoten van het baarmoederslijmvlies.
                 </div>
-            </div>
-
-            <div class="question-block">
-                <span class="question-label">E-nummers en gevarensymbolen</span>
-                <ul class="study-list">
-                    <li><strong>E-nummers:</strong> E102 = kleurstof &bull; E211 = bewaarmiddel &bull; E300 = antioxidant &bull; E471 = emulgator/verdikkingsmiddel. Alleen goedgekeurde stoffen op de positieve lijst (o.a. FOD Volksgezondheid) zijn toegelaten.</li>
-                    <li><strong>Gevarensymbolen:</strong> GHS05 = bijtend &bull; GHS06 = giftig &bull; GHS08 = schadelijk voor de gezondheid &bull; GHS09 = schadelijk voor het milieu.</li>
-                </ul>
             </div>
         </section>
     </section>
@@ -256,18 +149,17 @@
 
     <script src="script.js"></script>
     <script>
-        const quizContainerEl = document.getElementById("quiz-container");
-        const leerstofContainerEl = document.getElementById("leerstof-container");
+        const quizContainer = document.getElementById("quiz-container");
+        const hormonenPage = document.getElementById("hormonen-page");
 
         document.querySelectorAll(".tab-btn").forEach(btn => {
             btn.addEventListener("click", () => {
-                const target = btn.dataset.target;
-                if (target === "leerstof") {
-                    quizContainerEl.style.display = "none";
-                    leerstofContainerEl.style.display = "block";
+                if (btn.dataset.target === "hormonen-uitleg") {
+                    quizContainer.style.display = "none";
+                    hormonenPage.style.display = "block";
                 } else {
-                    quizContainerEl.style.display = "block";
-                    leerstofContainerEl.style.display = "none";
+                    quizContainer.style.display = "block";
+                    hormonenPage.style.display = "none";
                 }
             });
         });
