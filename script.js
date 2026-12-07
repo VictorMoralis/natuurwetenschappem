@@ -277,7 +277,11 @@ const exercisesData = [
                 text: "c) Een reep chocolade levert 540 kcal per 100 g. Een portie is 20 g. Hoeveel kcal eet je per portie? Toon je berekening.",
                 modelAnswer: "540 x 20 / 100 = 108 kcal."
             },
-            { id: "13d", text: "d) Van welke factoren hangt je dagelijkse energiebehoefte af? Noem er drie.", modelAnswer: "Leeftijd, geslacht, lichaamslengte, hoeveel je beweegt (drie ervan)." }
+            {
+                id: "13d",
+                text: "d) Van welke factoren hangt je dagelijkse energiebehoefte af? Noem er drie.",
+                modelAnswer: "Leeftijd, geslacht, lichaamslengte, hoeveel je beweegt (drie ervan)."
+            }
         ]
     },
     {
@@ -310,8 +314,6 @@ const exercisesData = [
     }
 ];
 
-// Vraag-ID's die willekeurig moeten worden geschud (vraagvolgorde én dropdown-/meerkeuze-opties):
-// Oef 1 behalve e (1a-1d), 8 (8a-8f), 10 (10a-10h), 12 behalve d (12a-12c, 12e-12f), 14 (14a-14e), 15 (15a-15d)
 const randomizedQuestionIds = new Set([
     "1a", "1b", "1c", "1d",
     "8a", "8b", "8c", "8d", "8e", "8f",
@@ -351,14 +353,13 @@ function getQuestionsWithRandomizer(questions) {
     return result;
 }
 
-// --- Kleine lokale nabijheids-"AI" voor uitgeschreven antwoorden ---
 const dutchStopwords = new Set([
     "de", "het", "een", "en", "van", "in", "op", "aan", "met", "voor", "door",
     "uit", "bij", "naar", "om", "als", "dan", "dat", "die", "dit", "deze",
     "is", "zijn", "was", "waren", "wordt", "worden", "heeft", "hebben", "had",
     "hadden", "kan", "kunnen", "zal", "zullen", "omdat", "want", "zodat",
     "ook", "meer", "minder", "zoals", "bijvoorbeeld", "vb", "of", "niet",
-    "geen", "wel", "er", "je", "jouw", "hun", "zij", "ze", "hij", "het", "een"
+    "geen", "wel", "er", "je", "jouw", "hun", "zij", "ze", "hij"
 ]);
 
 function normalizeText(str) {
@@ -372,4 +373,28 @@ function normalizeText(str) {
 }
 
 function tokenizeKeywords(str) {
-    return
+    return normalizeText(str)
+        .split(" ")
+        .filter(tok => tok.length > 1 && !dutchStopwords.has(tok));
+}
+
+function charBigrams(str) {
+    const clean = normalizeText(str).replace(/\s+/g, "");
+    const grams = new Set();
+    if (clean.length < 2) {
+        if (clean.length === 1) grams.add(clean);
+        return grams;
+    }
+    for (let i = 0; i < clean.length - 1; i++) {
+        grams.add(clean.slice(i, i + 2));
+    }
+    return grams;
+}
+
+function levenshteinSimilarity(a, b) {
+    const s1 = normalizeText(a);
+    const s2 = normalizeText(b);
+    if (!s1.length && !s2.length) return 1;
+    if (!s1.length || !s2.length) return 0;
+
+    const dp = Array.from({ length: s1.length +
