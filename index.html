@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oefenplatform: Voortplanting & Voedingsstoffen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Wetenschappen Oefenplatform</h1>
+            <p class="subtitle">Thema 1: Voortplanting &bull; Thema 2: Voedingsstoffen</p>
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span>Voortgang: <strong id="score-display">0</strong> / <strong id="total-display">0</strong> vragen beantwoord</span>
+                    <button id="reset-btn" class="btn-secondary">Opnieuw starten</button>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tabs-nav">
+        <div class="container">
+            <button class="tab-btn active" data-target="all">Alle oefeningen (15)</button>
+            <button class="tab-btn" data-target="deel1">Deel 1: Jongen of meisje</button>
+            <button class="tab-btn" data-target="deel2">Deel 2: Hormonen</button>
+            <button class="tab-btn" data-target="deel3">Deel 3: Van cel tot baby</button>
+            <button class="tab-btn" data-target="deel4">Deel 4: Anticonceptie</button>
+            <button class="tab-btn" data-target="thema2">Thema 2: Voedingsstoffen</button>
+        </div>
+    </nav>
+
+    <main class="container" id="quiz-container">
+        <!-- Oefeningen worden dynamisch ingeladen vanuit script.js -->
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Interactieve oefenmodule gebaseerd op de bundel <em>Oefeningen Voortplanting en Voeding</em>.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
